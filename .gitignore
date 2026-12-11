@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.zip
+data/MiddEval3-README.txt
+results/demo_frames/
+results/demo_audio/
+results/debug_*.png
+results/report_preview/
+.mplconfig/

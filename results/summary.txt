@@ -1,0 +1,28 @@
+Piano quarter-resolution stereo run
+Image 707 x 481
+f = 713.189 px
+baseline = 178.089 mm
+doffs = 31.340 px
+reference-valid pixels = 293954
+reconstruction = SGBM-5
+point count = 279743
+
+config             time_s    cov_%      MAE     >2px  >2+fail  Zmae_mm
+SSD-5               0.064    96.02    3.054    32.76    35.44    131.5
+SSD-5-LR            0.116    80.05    2.119    25.24    40.16     92.8
+SSD-11              0.054    95.16    2.457    28.09    31.57    105.5
+SSD-11-LR           0.109    84.09    1.836    22.43    34.78     79.5
+SAD-5               0.053    95.95    3.196    34.08    36.75    137.7
+SAD-5-LR            0.102    79.06    2.188    26.09    41.57     95.8
+SAD-11              0.055    95.12    2.509    28.78    32.25    108.4
+SAD-11-LR           0.109    83.41    1.889    22.94    35.72     82.4
+SSD-11-LR-sub       0.109    82.38    1.696    21.67    35.47     73.8
+BM-5                0.006    51.88    0.293     1.95    49.13     11.5
+SGBM-5              0.023    87.95    1.132    13.42    23.86     46.9
+BM-11               0.004    68.51    0.532     4.83    34.80     22.0
+SGBM-11             0.023    88.26    1.273    15.29    25.24     52.9
+
+Hand calc Z(d=24) = 4.0000 m
+Hand calc Z(d=12) = 8.0000 m
+Finite difference at 24 px = 0.1600 m
+Finite difference at 12 px = 0.6154 m

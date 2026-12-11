@@ -1,0 +1,5 @@
+numpy==2.5.5
+opencv-python==5.1.0.95
+matplotlib==3.11.2
+pillow==13.0.0
+fpdf2==2.9.0

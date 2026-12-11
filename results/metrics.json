@@ -1,0 +1,845 @@
+{
+  "dataset": {
+    "name": "Middlebury 2014 Piano, official quarter resolution (trainingQ)",
+    "license": "Middlebury grants permission to use and publish the images and disparity maps; cite GCPR 2014.",
+    "citation": "D. Scharstein, H. Hirschmuller, Y. Kitajima, G. Krathwohl, N. Nesic, X. Wang, and P. Westling. High-resolution stereo datasets with subpixel-accurate ground truth. GCPR 2014.",
+    "files": [
+      "im0.png",
+      "im1.png",
+      "calib.txt",
+      "disp0GT.pfm",
+      "mask0nocc.png"
+    ],
+    "synthetic": false
+  },
+  "calibration": {
+    "f_px": 713.189,
+    "cx0": 356.021,
+    "cy0": 238.263,
+    "cx1": 387.361,
+    "cy1": 238.263,
+    "doffs_px": 31.34,
+    "baseline_mm": 178.089,
+    "baseline_m": 0.178089,
+    "width": 707,
+    "height": 481,
+    "ndisp": 65,
+    "search_dmin": 0,
+    "search_dmax_inclusive": 63,
+    "vmin_display_only": 9.0,
+    "vmax_display_only": 55.0,
+    "dyavg_px": 0.102,
+    "dymax_px": 0.481,
+    "frame": "+X right, +Y down, +Z forward, left rectified camera, meters",
+    "pixel_origin": "top-left pixel index, the same coordinates as cx and cy",
+    "depth_formula": "Z = f * B / (d + doffs), B in meters, Z in meters"
+  },
+  "evaluation_mask": {
+    "reference_valid": "mask0nocc == 255 (non-occluded) AND disp0GT finite AND disp0GT > 0. Mask value 128 is occluded-but-measured and is reported separately, not inside this mask. Mask value 0 has no ground truth.",
+    "accepted": "matcher disparity finite AND disparity > 0; LR configs also require |dL(x) - dR(x - dL)| <= 1",
+    "coverage": "|accepted AND reference_valid| / |reference_valid|",
+    "mae_and_plain_bad_rates": "computed only on accepted AND reference_valid",
+    "failaware_rates": "computed on every reference-valid pixel; a rejected pixel counts as an error",
+    "bad2_note": "Error > 2 px is the threshold required by the assignment, measured on these 707 px images. Middlebury's full-resolution bad-2.0 corresponds to 0.5 px at quarter resolution; that rate is bad05.",
+    "ref_pixels": 293954,
+    "image_fraction": 0.8644002505388644
+  },
+  "texture": {
+    "measure": "Sobel gradient magnitude of the left grayscale image",
+    "low_texture_percentile": 20,
+    "threshold": 5.099019527435303,
+    "edge_definition": "Sobel magnitude of ground-truth disparity >= 2 px",
+    "flat_definition": "Sobel magnitude of ground-truth disparity < 0.5 px"
+  },
+  "breakdown": {
+    "SSD-5": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.8472292064769185,
+        "mae_px": 6.156031131744385
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.9890010926349575,
+        "mae_px": 2.3779296875
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9918341987307504,
+        "mae_px": 2.8678336143493652
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.9640088479110247,
+        "mae_px": 4.239600658416748
+      }
+    },
+    "SSD-5-LR": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.5662777833651815,
+        "mae_px": 5.073635578155518
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.860129921125414,
+        "mae_px": 1.623909592628479
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.8319353836595216,
+        "mae_px": 1.7502871751785278
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.745446840179439,
+        "mae_px": 3.2396738529205322
+      }
+    },
+    "SSD-11": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.8566998558449831,
+        "mae_px": 4.517655372619629
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.975782770512514,
+        "mae_px": 1.9969425201416016
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9790973239249101,
+        "mae_px": 2.654463291168213
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.9655592996092862,
+        "mae_px": 3.3411881923675537
+      }
+    },
+    "SSD-11-LR": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.6563746689463273,
+        "mae_px": 3.7745723724365234
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.887889678014136,
+        "mae_px": 1.4712401628494263
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.8708560777526295,
+        "mae_px": 1.7693897485733032
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.8069687635664523,
+        "mae_px": 2.6829986572265625
+      }
+    },
+    "SAD-5": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.8451171678567837,
+        "mae_px": 6.415754318237305
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.9886767166319528,
+        "mae_px": 2.495016098022461
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9914347845382329,
+        "mae_px": 2.896688461303711
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.9631199222706882,
+        "mae_px": 4.432669639587402
+      }
+    },
+    "SAD-5-LR": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.5512588420664454,
+        "mae_px": 5.255043983459473
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.8514998122033667,
+        "mae_px": 1.6826740503311157
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.8265654817378956,
+        "mae_px": 1.8216568231582642
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.7310793211088831,
+        "mae_px": 3.331674337387085
+      }
+    },
+    "SAD-11": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.8553421167320393,
+        "mae_px": 4.735396862030029
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.9756461911428279,
+        "mae_px": 2.011523962020874
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9784760129587716,
+        "mae_px": 2.592210054397583
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.9650218096872222,
+        "mae_px": 3.4424002170562744
+      }
+    },
+    "SAD-11-LR": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.6442723524087297,
+        "mae_px": 3.999823570251465
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.8824734523850173,
+        "mae_px": 1.4966803789138794
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.8630009319664492,
+        "mae_px": 1.7606432437896729
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.7990717962499742,
+        "mae_px": 2.784137725830078
+      }
+    },
+    "SSD-11-LR-sub": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.630493814744041,
+        "mae_px": 3.6334683895111084
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.87301959913955,
+        "mae_px": 1.3393727540969849
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.8543025784405095,
+        "mae_px": 1.7046276330947876
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.7819238004672028,
+        "mae_px": 2.5434954166412354
+      }
+    },
+    "BM-5": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.19916859432096282,
+        "mae_px": 0.567878782749176
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.6001596271383207,
+        "mae_px": 0.26926130056381226
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.4666932942795012,
+        "mae_px": 1.2270488739013672
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.37693548053666304,
+        "mae_px": 0.2860199511051178
+      }
+    },
+    "SGBM-5": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.7148915484930772,
+        "mae_px": 2.5973026752471924
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.9213857684296787,
+        "mae_px": 0.8428398966789246
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9367594195180402,
+        "mae_px": 1.471992015838623
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.8377710706385794,
+        "mae_px": 1.501471757888794
+      }
+    },
+    "BM-11": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.3953367528244326,
+        "mae_px": 1.0161548852920532
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.7588947314508143,
+        "mae_px": 0.4681492745876312
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.7296409710202814,
+        "mae_px": 1.4304119348526
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.559154900461001,
+        "mae_px": 0.5428401231765747
+      }
+    },
+    "SGBM-11": {
+      "low_texture": {
+        "pixels": 59658,
+        "coverage": 0.7428509168929566,
+        "mae_px": 2.8298590183258057
+      },
+      "high_texture": {
+        "pixels": 234296,
+        "coverage": 0.9181420083996312,
+        "mae_px": 0.9523102045059204
+      },
+      "gt_edge": {
+        "pixels": 22533,
+        "coverage": 0.9310344827586207,
+        "mae_px": 1.5983985662460327
+      },
+      "gt_flat": {
+        "pixels": 96746,
+        "coverage": 0.8447170942467905,
+        "mae_px": 1.6244516372680664
+      }
+    }
+  },
+  "occlusion": {
+    "mask_255_non_occluded": 293954,
+    "mask_128_occluded_with_gt": 27900,
+    "mask_0_no_gt": 18213,
+    "SSD-5_on_occluded": {
+      "pixels": 27900,
+      "accepted_fraction": 0.9040501792114696,
+      "mae_px": 13.845629692077637
+    },
+    "SSD-11_on_occluded": {
+      "pixels": 27900,
+      "accepted_fraction": 0.8683512544802867,
+      "mae_px": 12.785773277282715
+    },
+    "SSD-11-LR_on_occluded": {
+      "pixels": 27900,
+      "accepted_fraction": 0.34982078853046594,
+      "mae_px": 6.37841796875
+    },
+    "SGBM-5_on_occluded": {
+      "pixels": 27900,
+      "accepted_fraction": 0.3839426523297491,
+      "mae_px": 6.096517562866211
+    },
+    "SSD-5_on_no_gt": {
+      "pixels": 18213,
+      "accepted_fraction": 0.9198923845604787,
+      "mae_px": null
+    },
+    "SSD-11-LR_on_no_gt": {
+      "pixels": 18213,
+      "accepted_fraction": 0.5269862186350409,
+      "mae_px": null
+    },
+    "SGBM-5_on_no_gt": {
+      "pixels": 18213,
+      "accepted_fraction": 0.5767858123318509,
+      "mae_px": null
+    }
+  },
+  "crops": {
+    "textured_success": {
+      "x": 312,
+      "y": 360,
+      "size": 110,
+      "score": 0.2738612938031988,
+      "SSD-5": {
+        "pixels": 12043,
+        "coverage": 0.9998339284231503,
+        "mae_px": 0.2959805130958557
+      },
+      "SSD-11-LR": {
+        "pixels": 12043,
+        "coverage": 0.998671427385203,
+        "mae_px": 0.27917584776878357
+      }
+    },
+    "low_texture": {
+      "x": 336,
+      "y": 0,
+      "size": 110,
+      "score": 8.630124355184622,
+      "SSD-5": {
+        "pixels": 12037,
+        "coverage": 0.9809753260779264,
+        "mae_px": 7.6912641525268555
+      },
+      "SSD-11-LR": {
+        "pixels": 12037,
+        "coverage": 0.8176455927556701,
+        "mae_px": 6.751690864562988
+      }
+    },
+    "textured_high_error": {
+      "x": 216,
+      "y": 128,
+      "size": 110,
+      "score": 0.9370988042671781,
+      "SSD-5": {
+        "pixels": 11560,
+        "coverage": 0.9975778546712802,
+        "mae_px": 1.4316668510437012
+      },
+      "SSD-11-LR": {
+        "pixels": 11560,
+        "coverage": 0.9813148788927336,
+        "mae_px": 0.590644359588623
+      }
+    },
+    "left_boundary": {
+      "x": 0,
+      "y": 0,
+      "size": 110,
+      "score": 0.7306611570247934,
+      "SSD-5": {
+        "pixels": 8841,
+        "coverage": 0.9813369528333898,
+        "mae_px": 6.657809734344482
+      },
+      "SSD-11-LR": {
+        "pixels": 8841,
+        "coverage": 0.6399728537495758,
+        "mae_px": 5.723147392272949
+      }
+    }
+  },
+  "sensitivity": {
+    "near_p90": {
+      "disparity_px": 37.00031280517578,
+      "z_m": 1.8585094303428582,
+      "one_px_dz_m": 0.027194921329100254
+    },
+    "median": {
+      "disparity_px": 26.3553466796875,
+      "z_m": 2.201410046569945,
+      "one_px_dz_m": 0.038155764255854346
+    },
+    "far_p10": {
+      "disparity_px": 17.13705062866211,
+      "z_m": 2.6200256445862347,
+      "one_px_dz_m": 0.05404672129614134
+    }
+  },
+  "hand_calculation": {
+    "f_px": 800.0,
+    "baseline_m": 0.12,
+    "doffs_px": 0.0,
+    "z_24_m": 4.0,
+    "z_12_m": 8.0,
+    "z_25_m": 3.84,
+    "z_13_m": 7.384615384615385,
+    "finite_diff_24_m": 0.16000000000000014,
+    "finite_diff_12_m": 0.615384615384615,
+    "derivative_24_m": 0.16666666666666666,
+    "derivative_12_m": 0.6666666666666666
+  },
+  "selected_for_reconstruction": "SGBM-5",
+  "selection_rule": "lowest failure-aware error rate at 0.5 px, then lowest MAE, then highest coverage",
+  "point_count": 279743,
+  "ply": "piano_cloud.ply",
+  "results": [
+    {
+      "name": "SSD-5",
+      "runtime_s": 0.06390154200198594,
+      "ref_pixels": 293954,
+      "accepted_pixels": 282263,
+      "coverage": 0.9602284711213319,
+      "mae_px": 3.054463012168564,
+      "medae_px": 0.5152587890625,
+      "bad2": 0.32764478518261336,
+      "bad2_failaware": 0.3543853800254462,
+      "bad1": 0.38858086252891805,
+      "bad05": 0.508809160251255,
+      "bad05_failaware": 0.5283445709192595,
+      "depth_mae_m": 0.1314927794302414,
+      "depth_pixels": 282263,
+      "parameters": {
+        "method": "ssd",
+        "window": 5,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": false,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SSD-5-LR",
+      "runtime_s": 0.11563833400578005,
+      "ref_pixels": 293954,
+      "accepted_pixels": 235308,
+      "coverage": 0.8004925940793457,
+      "mae_px": 2.1191842607025473,
+      "medae_px": 0.4229736328125,
+      "bad2": 0.25244360582725617,
+      "bad2_failaware": 0.4015866428080584,
+      "bad1": 0.31015520084315024,
+      "bad05": 0.43953031771125506,
+      "bad05_failaware": 0.5513481701218558,
+      "depth_mae_m": 0.09275420002275904,
+      "depth_pixels": 235308,
+      "parameters": {
+        "method": "ssd",
+        "window": 5,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": true,
+        "lr_tolerance_px": 1.0,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SSD-11",
+      "runtime_s": 0.05409104200225556,
+      "ref_pixels": 293954,
+      "accepted_pixels": 279731,
+      "coverage": 0.9516148785184076,
+      "mae_px": 2.4574961366965766,
+      "medae_px": 0.486572265625,
+      "bad2": 0.2808662608005548,
+      "bad2_failaware": 0.3156616341332317,
+      "bad1": 0.34719426877964904,
+      "bad05": 0.491186175289832,
+      "bad05_failaware": 0.5158051940099472,
+      "depth_mae_m": 0.10550743235579063,
+      "depth_pixels": 279731,
+      "parameters": {
+        "method": "ssd",
+        "window": 11,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": false,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SSD-11-LR",
+      "runtime_s": 0.10865945900150109,
+      "ref_pixels": 293954,
+      "accepted_pixels": 247187,
+      "coverage": 0.8409036788068881,
+      "mae_px": 1.836121273384529,
+      "medae_px": 0.42767333984375,
+      "bad2": 0.22434836783487805,
+      "bad2_failaware": 0.3477516890397817,
+      "bad1": 0.2889755529214724,
+      "bad05": 0.44182744238167865,
+      "bad05_failaware": 0.5306306428897039,
+      "depth_mae_m": 0.07950776435673966,
+      "depth_pixels": 247187,
+      "parameters": {
+        "method": "ssd",
+        "window": 11,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": true,
+        "lr_tolerance_px": 1.0,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SAD-5",
+      "runtime_s": 0.052589750004699454,
+      "ref_pixels": 293954,
+      "accepted_pixels": 282061,
+      "coverage": 0.9595412887730733,
+      "mae_px": 3.1958424389056135,
+      "medae_px": 0.5511016845703125,
+      "bad2": 0.34083762023108477,
+      "bad2_failaware": 0.3675064806058091,
+      "bad1": 0.4072381506128107,
+      "bad05": 0.5273646480725801,
+      "bad05_failaware": 0.5464868652918484,
+      "depth_mae_m": 0.13769033214544343,
+      "depth_pixels": 282061,
+      "parameters": {
+        "method": "sad",
+        "window": 5,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": false,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SAD-5-LR",
+      "runtime_s": 0.10161516700463835,
+      "ref_pixels": 293954,
+      "accepted_pixels": 232390,
+      "coverage": 0.7905658708505412,
+      "mae_px": 2.1882230900739392,
+      "medae_px": 0.43902587890625,
+      "bad2": 0.260949266319549,
+      "bad2_failaware": 0.41573171312518287,
+      "bad1": 0.3235509273204527,
+      "bad05": 0.453474762253109,
+      "bad05_failaware": 0.56793579947883,
+      "depth_mae_m": 0.0958369042002947,
+      "depth_pixels": 232390,
+      "parameters": {
+        "method": "sad",
+        "window": 5,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": true,
+        "lr_tolerance_px": 1.0,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SAD-11",
+      "runtime_s": 0.054546958999708295,
+      "ref_pixels": 293954,
+      "accepted_pixels": 279618,
+      "coverage": 0.9512304646305204,
+      "mae_px": 2.508608551649673,
+      "medae_px": 0.4937286376953125,
+      "bad2": 0.2877783261449549,
+      "bad2_failaware": 0.32251304625893845,
+      "bad1": 0.3572588316918081,
+      "bad05": 0.49595877232510066,
+      "bad05_failaware": 0.5205406288058676,
+      "depth_mae_m": 0.10836889239543801,
+      "depth_pixels": 279618,
+      "parameters": {
+        "method": "sad",
+        "window": 11,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": false,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SAD-11-LR",
+      "runtime_s": 0.10944950099656126,
+      "ref_pixels": 293954,
+      "accepted_pixels": 245196,
+      "coverage": 0.8341305102158841,
+      "mae_px": 1.8890635549645822,
+      "medae_px": 0.4283447265625,
+      "bad2": 0.22942054519649585,
+      "bad2_failaware": 0.3572361662028753,
+      "bad1": 0.2958775836473678,
+      "bad05": 0.442291065107098,
+      "bad05_failaware": 0.5347979615858264,
+      "depth_mae_m": 0.08238615783600979,
+      "depth_pixels": 245196,
+      "parameters": {
+        "method": "sad",
+        "window": 11,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "gray": "opencv BGR to gray",
+        "lr": true,
+        "lr_tolerance_px": 1.0,
+        "subpixel": false
+      }
+    },
+    {
+      "name": "SSD-11-LR-sub",
+      "runtime_s": 0.10865945900150109,
+      "ref_pixels": 293954,
+      "accepted_pixels": 242159,
+      "coverage": 0.8237989617423134,
+      "mae_px": 1.6957093251473714,
+      "medae_px": 0.27382850646972656,
+      "bad2": 0.21665930235919376,
+      "bad2_failaware": 0.35468474659300436,
+      "bad1": 0.27395223799239343,
+      "bad05": 0.36730412662754636,
+      "bad05_failaware": 0.4787857964171265,
+      "depth_mae_m": 0.07380533742901636,
+      "depth_pixels": 242159,
+      "parameters": {
+        "method": "ssd",
+        "window": 11,
+        "dmin": 0,
+        "dmax_exclusive": 64,
+        "lr": true,
+        "lr_tolerance_px": 1.0,
+        "subpixel": "parabola on costs at d-1, d, d+1",
+        "note": "Search is the SSD-11 volume; the parabola does not rerun it."
+      }
+    },
+    {
+      "name": "BM-5",
+      "runtime_s": 0.005527542001800612,
+      "ref_pixels": 293954,
+      "accepted_pixels": 152497,
+      "coverage": 0.51877844832865,
+      "mae_px": 0.2925284656898956,
+      "medae_px": 0.107940673828125,
+      "bad2": 0.01949546548456691,
+      "bad2_failaware": 0.49133537900487834,
+      "bad1": 0.02731857020138101,
+      "bad05": 0.05471583047535361,
+      "bad05_failaware": 0.5096069453043673,
+      "depth_mae_m": 0.011494478751950829,
+      "depth_pixels": 152497,
+      "parameters": {
+        "numDisparities": 64,
+        "minDisparity": 0,
+        "preFilterSize": 9,
+        "preFilterCap": 31,
+        "textureThreshold": 10,
+        "uniquenessRatio": 10,
+        "speckleWindowSize": 100,
+        "speckleRange": 2,
+        "disp12MaxDiff": 1,
+        "scale": "OpenCV int16 disparity / 16",
+        "window": 5
+      }
+    },
+    {
+      "name": "SGBM-5",
+      "runtime_s": 0.022849457993288524,
+      "ref_pixels": 293954,
+      "accepted_pixels": 258526,
+      "coverage": 0.8794777414153235,
+      "mae_px": 1.1322733471090598,
+      "medae_px": 0.2247314453125,
+      "bad2": 0.13424181707062346,
+      "bad2_failaware": 0.23858494866543745,
+      "bad1": 0.17194788918716106,
+      "bad05": 0.2490658579794682,
+      "bad05_failaware": 0.33957013682412895,
+      "depth_mae_m": 0.04693926050836554,
+      "depth_pixels": 258526,
+      "parameters": {
+        "minDisparity": 0,
+        "numDisparities": 64,
+        "disp12MaxDiff": 1,
+        "uniquenessRatio": 10,
+        "speckleWindowSize": 100,
+        "speckleRange": 2,
+        "preFilterCap": 31,
+        "mode": "STEREO_SGBM_MODE_SGBM",
+        "P1": "8 * window^2",
+        "P2": "32 * window^2",
+        "scale": "OpenCV int16 disparity / 16",
+        "window": 5,
+        "P1_value": 200,
+        "P2_value": 800
+      }
+    },
+    {
+      "name": "BM-11",
+      "runtime_s": 0.003966416996263433,
+      "ref_pixels": 293954,
+      "accepted_pixels": 201391,
+      "coverage": 0.6851105955353559,
+      "mae_px": 0.5323264524062052,
+      "medae_px": 0.10968017578125,
+      "bad2": 0.048299079899300365,
+      "bad2_failaware": 0.34797961585826354,
+      "bad1": 0.06560372608507828,
+      "bad05": 0.11191661990853613,
+      "bad05_failaware": 0.3915646665804854,
+      "depth_mae_m": 0.022032476590380656,
+      "depth_pixels": 201391,
+      "parameters": {
+        "numDisparities": 64,
+        "minDisparity": 0,
+        "preFilterSize": 9,
+        "preFilterCap": 31,
+        "textureThreshold": 10,
+        "uniquenessRatio": 10,
+        "speckleWindowSize": 100,
+        "speckleRange": 2,
+        "disp12MaxDiff": 1,
+        "scale": "OpenCV int16 disparity / 16",
+        "window": 11
+      }
+    },
+    {
+      "name": "SGBM-11",
+      "runtime_s": 0.022904625002411194,
+      "ref_pixels": 293954,
+      "accepted_pixels": 259434,
+      "coverage": 0.8825666600896739,
+      "mae_px": 1.2730365276090378,
+      "medae_px": 0.25653076171875,
+      "bad2": 0.1529367777546505,
+      "bad2_failaware": 0.25241024105812476,
+      "bad1": 0.19392215361132312,
+      "bad05": 0.28875166709066663,
+      "bad05_failaware": 0.3722759343298611,
+      "depth_mae_m": 0.052935838435221684,
+      "depth_pixels": 259434,
+      "parameters": {
+        "minDisparity": 0,
+        "numDisparities": 64,
+        "disp12MaxDiff": 1,
+        "uniquenessRatio": 10,
+        "speckleWindowSize": 100,
+        "speckleRange": 2,
+        "preFilterCap": 31,
+        "mode": "STEREO_SGBM_MODE_SGBM",
+        "P1": "8 * window^2",
+        "P2": "32 * window^2",
+        "scale": "OpenCV int16 disparity / 16",
+        "window": 11,
+        "P1_value": 968,
+        "P2_value": 3872
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.13.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "matplotlib": "3.11.2"
+  },
+  "opencv_threads": 18
+}
